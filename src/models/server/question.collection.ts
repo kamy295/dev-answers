@@ -1,4 +1,5 @@
 import { IndexType, Permission } from "node-appwrite";
+
 import { db, questionCollection } from "../name";
 import { databases } from "./config";
 
@@ -6,14 +7,14 @@ export default async function createQuestionCollection() {
   // create collection
   await databases.createCollection(db, questionCollection, questionCollection, [
     Permission.read("any"),
-    Permission.read("user"),
-    Permission.create("user"),
-    Permission.update("user"),
-    Permission.delete("user"),
+    Permission.read("users"),
+    Permission.create("users"),
+    Permission.update("users"),
+    Permission.delete("users"),
   ]);
-  console.log("question collection is created");
+  console.log("Question collection is created");
 
-  // creating attributes and indexes
+  //creating attributes and Indexes
 
   await Promise.all([
     databases.createStringAttribute(db, questionCollection, "title", 100, true),
@@ -48,10 +49,10 @@ export default async function createQuestionCollection() {
       false,
     ),
   ]);
-
-  console.log("Question attributes created");
+  console.log("Question Attributes created");
 
   // create Indexes
+
   await Promise.all([
     databases.createIndex(
       db,
